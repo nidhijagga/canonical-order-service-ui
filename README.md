@@ -1,16 +1,58 @@
-# React + Vite
+## Canonical Order Service UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-screen React app that surfaces canonical order records fetched from `GET /orders`.
 
-Currently, two official plugins are available:
+### Features
+- Fetches paginated order data from the configured API and renders it as a compact table.
+- Displays the key business fields requested (order name, email, ship-to hash, line count, total).
+- Includes lightweight pagination controls (previous/next) plus robust loading and error states.
+- Environment-driven API base URL for easy switching between local and hosted services.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Prerequisites
+- Node.js 20+
+- npm 10+
 
-## React Compiler
+### Environment variables
+1. Duplicate `.env.example` to `.env.local` (never commit local env files).
+2. Adjust the API host if required:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+VITE_API_BASE_URL=http://localhost:3000
+```
 
-## Expanding the ESLint configuration
+### Getting started
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Production build
+```bash
+npm run build
+npm run preview
+```
+
+### Linting
+```bash
+npm run lint
+```
+
+### Project structure
+```
+src/
+	App.jsx              # Screen composition & layout shell
+	App.css              # Screen-level styles
+	index.css            # Global tokens/layout
+	components/
+		OrdersTable.jsx
+		PaginationControls.jsx
+		StatusBanner.jsx
+	hooks/
+		useOrders.js
+	services/
+		ordersApi.js
+	config/
+		constants.js
+	utils/
+		orderFormatters.js
+```

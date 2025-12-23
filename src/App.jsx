@@ -1,35 +1,58 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import OrdersTable from './components/OrdersTable'
+import PaginationControls from './components/PaginationControls'
+import StatusBanner from './components/StatusBanner'
+import { useOrders } from './hooks/useOrders'
 
 function App() {
-  const [count, setCount] = useState(0)
+	const {
+		orders,
+		pagination,
+		page,
+		setPage,
+		loading,
+		error,
+		summary,
+		canGoPrev,
+		canGoNext,
+	} = useOrders()
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+	return (
+		<div className="app-shell">
+			<div className="orders-card">
+				<header>
+					<h1>Canonical Order Service</h1>
+					<p>Live view of inbound platform orders.</p>
+				</header>
+
+				<section className="panel">
+					<div className="panel__top">
+						<div>
+							<h2>Orders</h2>
+							<p className="meta-summary">Page {pagination.page} of {pagination.totalPages}</p>
+						</div>
+						<span className="meta-summary">{summary}</span>
+					</div>
+
+					<StatusBanner message={error} />
+
+					<div className="orders-table-wrapper">
+						<OrdersTable orders={orders} loading={loading} hasError={Boolean(error)} />
+					</div>
+
+					<PaginationControls
+						page={page}
+						totalPages={pagination.totalPages}
+						canGoPrev={canGoPrev}
+						canGoNext={canGoNext}
+						onPrev={() => setPage((prev) => Math.max(1, prev - 1))}
+						onNext={() => setPage((prev) => (canGoNext ? prev + 1 : prev))}
+						disabled={loading}
+					/>
+				</section>
+			</div>
+		</div>
+	)
 }
 
 export default App
