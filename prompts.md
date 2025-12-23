@@ -79,3 +79,8 @@
 - If there is any doubt ask before doing.
 
 - Please ensure after every step you commit with meaningful message.
+
+
+## Example of Manual Correction to AI Output
+
+- Based on the req. that the Ship-To Hash has to be truncated for display, i manually corrected the UI logic to truncate the hash(showing only the first few characters) to improve readability.
