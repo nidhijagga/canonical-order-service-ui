@@ -17,7 +17,7 @@ Single-screen React app that surfaces canonical order records fetched from `GET 
 2. Adjust the API host if required:
 
 ```
-VITE_API_BASE_URL=http://localhost:3000
+VITE_API_BASE_URL=http://localhost:8000
 ```
 
 ### Getting started
